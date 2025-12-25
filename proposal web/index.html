@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cinema Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <!-- Full-width banner at the very top -->
+    <div class="fullscreen-banner">
+        <div class="banner-overlay">
+            <div class="banner-content">
+                <h1 class="banner-title">🎬 CINEMA BOOKING</h1>
+                <p class="banner-subtitle">Experience Movies Like Never Before</p>
+                <div class="banner-tagline">Book Your Tickets Online Now!</div>
+                
+                <div class="banner-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">21</span>
+                        <span class="stat-label">Latest Movies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Showtimes Daily</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">120</span>
+                        <span class="stat-label">Luxury Seats</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Digital Sound</span>
+                    </div>
+                </div>
+                
+                <div class="scroll-indicator">
+                    <span>Browse Movies</span>
+                    <div class="arrow">↓</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Movie selection starts below the banner -->
+    <div class="movie-section">
+        <h1>Select a Movie</h1>
+        <div class="movies">
+            <div class="movie-card" onclick="selectMovie('Avengers: EndGame')">
+                <img src="movie poster/avenger.jpg">
+                <p>Avengers: EndGame</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('John Wick: Chapter 3 Parabellum')">
+                <img src="movie poster/johnwick3.jpg" />
+                <p>John Wick: Chapter 3 Parabellum</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Demon Slayer: Kimetsu no Yaiba Infinity Castle')">
+                <img src="movie poster/demonslayer4.jpeg" />
+                <p>Demon Slayer: Kimetsu no Yaiba Infinity Castle</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('TOP GUN: Maverick')">
+                <img src="movie poster/topgun.jpg" />
+                <p>TOP GUN: Maverick</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('F1')">
+                <img src="movie poster/f1.jpg" />
+                <p>F1</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('One Piece: Red Film')">
+                <img src="movie poster/op.jpg" />
+                <p>One Piece: Red Film</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('The Conjuring: Last Rites')">
+                <img src="movie poster/conjuring.jpg" />
+                <p>The Conjuring: Last Rites</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Johnny English Reborn')">
+                <img src="movie poster/johnnyenglishreborn.jpg" />
+                <p>Johnny English Reborn</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Jumanji: The Next Level')">
+                <img src="movie poster/jumanji.jpg" />
+                <p>Jumanji: The Next Level</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Godzilla x Kong: The New Empire')">
+                <img src="movie poster/godzilla.jpg" />
+                <p>Godzilla x Kong: The New Empire</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Venom: The Last Dance')">
+                <img src="movie poster/vemon.jpg" />
+                <p>Venom: The Last Dance</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Edge of Tomorrow')">
+                <img src="movie poster/edgeoftomorrow.jpg" />
+                <p>Edge of Tomorrow</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('IT: Chapter 2')">
+                <img src="movie poster/it.jpg" />
+                <p>IT: Chapter 2</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Deadpool 2')">
+                <img src="movie poster/deadpool.jpg" />
+                <p>Deadpool 2</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Deadpool And Wolverine')">
+                <img src="movie poster/wolverine.jpg" />
+                <p>Deadpool And Wolverine</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('The Nun')">
+                <img src="movie poster/thenun.jpg" />
+                <p>The Nun</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Harry Potter and the Deathly Hallows: Part 2')">
+                <img src="movie poster/harrypotter.jpg" />
+                <p>Harry Potter and the Deathly Hallows: Part 2</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Thor: The Dark World')">
+                <img src="movie poster/thor.jpg" />
+                <p>Thor: The Dark World</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Train To Busan')">
+                <img src="movie poster/traintobusan.jpg" />
+                <p>Train To Busan</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('The Suicide Squad')">
+                <img src="movie poster/suicidesquad.jpg" />
+                <p>The Suicide Squad</p>
+            </div>
+
+            <div class="movie-card" onclick="selectMovie('Your Name')">
+                <img src="movie poster/yourname.jpg" />
+                <p>Your Name</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TIME PAGE - Only ONE time page -->
+<div id="timePage" class="page">
+    <button onclick="goHome()">Home</button>
+    <button onclick="goBack()">Back</button> <!-- Changed from showPage('home') -->
+    
+    <!-- Movie poster display -->
+    <div id="selectedMovieDisplay" class="selected-movie-display">
+        <img id="selectedMoviePoster" class="selected-movie-poster">
+        <h2 id="selectedMovieTitle"></h2>
+    </div>
+    
+    <h1>Select Time</h1>
+
+    <button onclick="selectTime('10:00 AM')">10:00 AM</button>
+    <button onclick="selectTime('1:00 PM')">1:00 PM</button>
+    <button onclick="selectTime('5:00 PM')">5:00 PM</button>
+    <button onclick="selectTime('8:00 PM')">8:00 PM</button>
+</div>
+
+<!-- SEAT PAGE -->
+<div id="seatPage" class="page">
+    <button onclick="goHome()">Home</button>
+    <button onclick="goBack()">Back</button> <!-- Changed from showPage('timePage') -->
+
+    <!-- Add movie info to seat page -->
+    <div class="selected-movie-display">
+        <img id="seatPageMoviePoster" class="selected-movie-poster">
+        <div class="movie-info">
+            <h2 id="seatPageMovieTitle"></h2>
+            <h3 id="seatPageMovieTime"></h3>
+        </div>
+    </div>
+
+    <h1>Select Your Seats</h1>
+
+    <div class="screen">SCREEN</div>
+
+    <div class="seat-container">
+        <div id="seatArea"></div>
+
+        <div class="price-box">
+            <h2>Seat Price</h2>
+            <p>$3 per seat</p>
+            <p>Total: <span id="totalPrice">$0</span></p>
+        </div>
+    </div>
+
+    <button onclick="goPayment()">Proceed to Payment</button>
+</div>
+
+<!-- PAYMENT PAGE -->
+<div id="paymentPage" class="page">
+    <button onclick="goHome()">Home</button>
+    <button onclick="goBack()">Back</button> <!-- Changed from showPage('seatPage') -->
+
+    <h1>Payment</h1>
+
+    <input id="cardNumber" placeholder="Visa Card Number"><br><br>
+    <input id="cardName" placeholder="Card Holder Name"><br><br>
+
+    <!-- FIXED EXPIRY -->
+    <select id="expMonth">
+        <option value="">Month</option>
+        <option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option>
+        <option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option>
+    </select>
+
+    <select id="expYear">
+        <option value="">Year</option>
+    </select>
+
+    <script>
+        let yearMenu = document.getElementById("expYear");
+        let currentYear = new Date().getFullYear();
+        for (let y = 0; y < 30; y++) {
+            let opt = document.createElement("option");
+            opt.text = currentYear + y;
+            yearMenu.add(opt);
+        }
+    </script>
+
+    <br><br>
+    <input id="cvv" placeholder="CVV"><br><br>
+
+    <button onclick="finishPayment()">Pay</button>
+</div>
+
+<!-- TICKET PAGE -->
+<div id="ticketPage" class="page">
+    <button onclick="goHome()">Home</button>
+    <button onclick="goBack()">Back</button> <!-- Changed from showPage('home') -->
+
+    <h1>Booking Confirmed!</h1>
+    <p><b>Movie:</b> <span id="tMovie"></span></p>
+    <p><b>Time:</b> <span id="tTime"></span></p>
+    <p><b>Seats:</b> <span id="tSeats"></span></p>
+    <p><b>Ticket Code:</b> <span id="tCode"></span></p>
+</div>
+
+<footer class="cinema-footer">
+    <div class="footer-container">
+        <!-- Footer Columns -->
+        <div class="footer-columns">
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3 class="footer-title">QUICK LINKS</h3>
+                <ul class="footer-list">
+                    <li><a href="#" onclick="goHome()">Home</a></li>
+                    <li><a href="#">Cinemas</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">F&B</a></li>
+                    <li><a href="#">Promotions</a></li>
+                    <li><a href="#">News & Activity</a></li>
+                    <li><a href="#">My Ticket</a></li>
+                </ul>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-column">
+                <h3 class="footer-title">COMPANY</h3>
+                <ul class="footer-list">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Cinemas</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- App Download -->
+            <div class="footer-column">
+                <h3 class="footer-title">DOWNLOAD OUR APP</h3>
+                <div class="app-buttons">
+                    <button class="app-button google-play">
+                        <span class="app-label">GET IT ON</span>
+                        <span class="app-name">Google Play</span>
+                    </button>
+                    <button class="app-button app-store">
+                        <span class="app-label">Download on the</span>
+                        <span class="app-name">App Store</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Follow Us -->
+            <div class="footer-column">
+                <h3 class="footer-title">FOLLOW US</h3>
+                <div class="social-grid">
+                    <a href="#" class="social-link facebook">f</a>
+                    <a href="#" class="social-link twitter">𝕏</a>
+                    <a href="#" class="social-link instagram">📷</a>
+                    <a href="#" class="social-link youtube">▶</a>
+                    <a href="#" class="social-link tiktok">♪</a>
+                    <a href="#" class="social-link telegram">✈</a>
+                </div>
+                
+                <div class="cinema-tagline">
+                    <p>Experience the magic of cinema like never before</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="copyright">
+                <p>© 2024 Cinema Booking. All rights reserved.</p>
+            </div>
+            
+            <div class="feature-badges">
+                <span class="feature-badge">4K Digital</span>
+                <span class="feature-badge">Dolby Atmos</span>
+                <span class="feature-badge">Luxury Seating</span>
+                <span class="feature-badge">Online Booking</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
